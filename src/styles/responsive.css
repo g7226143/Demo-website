@@ -1,0 +1,33 @@
+/* Global Responsive Polish & Accessibility Guards */
+
+@media (max-width: 1200px) {
+  :root {
+    --container-gutter: clamp(1.25rem, 3.5vw, 2.25rem);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 68px;
+    --section-py: 3.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.85rem, 6.8vw, 2.45rem);
+  }
+
+  .btn {
+    padding: 0.85rem 1.4rem;
+    font-size: 0.88rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

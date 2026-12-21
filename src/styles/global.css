@@ -1,0 +1,493 @@
+@import './variables.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-main);
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-body);
+  line-height: 1.65;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* Hide native pointer ONLY when desktop custom pencil cursor is active */
+html.has-pencil-cursor,
+html.has-pencil-cursor * {
+  cursor: none !important;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--accent-primary);
+  color: var(--bg-main);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent-primary);
+  color: var(--bg-main);
+  font-weight: 700;
+  border-radius: var(--radius-xs);
+  transition: top var(--dur-fast) ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-py);
+}
+
+.section--primary {
+  background-color: var(--bg-main);
+  color: var(--text-body);
+}
+
+.section--secondary {
+  background-color: var(--bg-secondary);
+  color: var(--text-body);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section--cream {
+  background-color: var(--bg-cream);
+  color: var(--ink-body);
+  border-top: 1px solid var(--border-ink-subtle);
+  border-bottom: 1px solid var(--border-ink-subtle);
+}
+
+.section--vellum {
+  background-color: var(--bg-cream-alt);
+  color: var(--ink-body);
+  border-top: 1px solid var(--border-ink-subtle);
+  border-bottom: 1px solid var(--border-ink-subtle);
+}
+
+/* Subtle archival paper texture overlay for light editorial sections */
+.section--cream::before,
+.section--vellum::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(16, 27, 53, 0.045) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.section--cream > .container,
+.section--vellum > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Editorial Typography */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-gold {
+  color: var(--accent-primary);
+}
+
+.text-teal {
+  color: var(--accent-secondary);
+}
+
+.section--cream .text-gold,
+.section--vellum .text-gold {
+  color: var(--ink-gold);
+}
+
+.section--cream .text-teal,
+.section--vellum .text-teal {
+  color: var(--ink-teal);
+}
+
+.section-header {
+  max-width: 740px;
+  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+}
+
+.section-header--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 1rem;
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.section-header--center .section-eyebrow::after {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background-color: currentColor;
+}
+
+.section--cream .section-eyebrow,
+.section--vellum .section-eyebrow {
+  color: var(--ink-gold);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 3.85vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text-heading);
+  margin-bottom: 1rem;
+}
+
+.section-title em,
+.section-title .italic-accent {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.section--cream .section-title,
+.section--vellum .section-title {
+  color: var(--ink-heading);
+}
+
+.section-subtitle {
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  color: var(--text-body);
+  line-height: 1.72;
+  max-width: 56ch;
+}
+
+.section--cream .section-subtitle,
+.section--vellum .section-subtitle {
+  color: var(--ink-body);
+}
+
+.section-header--center .section-subtitle {
+  margin-inline: auto;
+}
+
+.demo-disclaimer-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: rgba(242, 239, 231, 0.04);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+.section--cream .demo-disclaimer-pill,
+.section--vellum .demo-disclaimer-pill {
+  border-color: var(--border-ink-subtle);
+  background: rgba(16, 27, 53, 0.04);
+  color: var(--ink-muted);
+}
+
+/* Editorial Buttons */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.92rem 1.75rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    transform var(--dur-fast) var(--ease-editorial),
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+  white-space: nowrap;
+}
+
+.btn svg {
+  transition: transform var(--dur-fast) var(--ease-editorial);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn--primary {
+  background-color: var(--accent-primary);
+  color: var(--bg-main);
+  border: 1px solid var(--accent-primary);
+}
+
+.btn--primary:hover {
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--text-heading);
+  border: 1px solid var(--border-medium);
+}
+
+.btn--secondary:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background-color: rgba(255, 176, 46, 0.05);
+  transform: translateY(-1px);
+}
+
+.btn--ink {
+  background-color: var(--ink-heading);
+  color: var(--bg-cream);
+  border: 1px solid var(--ink-heading);
+}
+
+.btn--ink:hover {
+  background-color: #1A2A48;
+  transform: translateY(-1px);
+}
+
+.btn--whatsapp {
+  background-color: rgba(92, 195, 209, 0.1);
+  color: var(--accent-secondary);
+  border: 1px solid var(--border-teal);
+}
+
+.btn--whatsapp:hover {
+  background-color: rgba(92, 195, 209, 0.18);
+  border-color: var(--accent-secondary);
+  transform: translateY(-1px);
+}
+
+.section--cream .btn--whatsapp,
+.section--vellum .btn--whatsapp {
+  background-color: rgba(24, 117, 132, 0.08);
+  color: var(--ink-teal);
+  border-color: rgba(24, 117, 132, 0.35);
+}
+
+.section--cream .btn--whatsapp:hover,
+.section--vellum .btn--whatsapp:hover {
+  background-color: rgba(24, 117, 132, 0.15);
+  border-color: var(--ink-teal);
+}
+
+/* Masked text reveal utility */
+.mask-line-wrap {
+  display: block;
+  overflow: hidden;
+}
+
+.mask-line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Editorial Ink-Underline Reveal (triggered on pencil hover over designated phrases/formulas) */
+.ink-reveal-target {
+  position: relative;
+  display: inline-block;
+}
+
+.ink-reveal-svg {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.14em;
+  width: 104%;
+  height: 0.28em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ink-reveal-path {
+  fill: none;
+  stroke: var(--accent-primary);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  transition: stroke-dashoffset 0.55s var(--ease-editorial);
+}
+
+.section--cream .ink-reveal-path,
+.section--vellum .ink-reveal-path {
+  stroke: var(--ink-gold);
+}
+
+.ink-reveal-target:hover .ink-reveal-path,
+.ink-reveal-target.is-drawn .ink-reveal-path {
+  stroke-dashoffset: 0;
+}
+
+/* Custom Pencil Cursor Overlay */
+.pencil-trail-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9997;
+}
+
+.pencil-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+}
+
+.pencil-cursor__reticle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  margin-top: -11px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(255, 176, 46, 0.72);
+  background: rgba(255, 176, 46, 0.08);
+  opacity: 0;
+  transform: scale(0.45);
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s var(--ease-editorial),
+    border-color 0.2s ease;
+}
+
+.pencil-cursor.is-clickable .pencil-cursor__reticle {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pencil-cursor.is-card .pencil-cursor__reticle {
+  opacity: 0.75;
+  transform: scale(1.2);
+  border-color: rgba(92, 195, 209, 0.75);
+  background: rgba(92, 195, 209, 0.06);
+}
+
+.pencil-cursor__graphic {
+  position: relative;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 3px 6px rgba(6, 11, 24, 0.38));
+  transition: transform 0.2s var(--ease-editorial);
+}
+
+.pencil-cursor.is-writing .pencil-cursor__graphic {
+  transform: rotate(-10deg) scale(0.96);
+}
+
+.pencil-cursor.is-clickable .pencil-cursor__graphic {
+  transform: translate(2px, -2px) rotate(6deg) scale(0.92);
+}
+
+.pencil-cursor.is-pressed .pencil-cursor__graphic {
+  transform: rotate(-14deg) scale(0.88);
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .pencil-cursor,
+  .pencil-trail-canvas {
+    display: none !important;
+  }
+}
