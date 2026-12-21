@@ -1,4 +1,4 @@
-# Demo Website for Coaching Institute — Aarohan Institute
+# Demo Website for Coaching Institute
 
 An editorial, 3D interactive coaching institute website demo built with **React (JavaScript / JSX)**, **Vite**, **Three.js / React Three Fiber / Drei**, **GSAP + ScrollTrigger**, **Lucide React**, and **Custom CSS**.
 
