@@ -1,60 +1,56 @@
-.cta-editorial-frame {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) auto;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  align-items: center;
-  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
-  border-top: 1px solid var(--border-gold);
-  border-bottom: 1px solid var(--border-subtle);
+.cta-porcelain-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: clamp(3.25rem, 6.5vw, 5.25rem) clamp(1.5rem, 4vw, 3.5rem);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  text-align: center;
 }
 
-.cta-editorial-frame__inner .section-eyebrow {
-  margin-bottom: 0.9rem;
+.cta-porcelain-card__wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(169, 184, 236, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 82% 80%, rgba(199, 185, 242, 0.22) 0%, transparent 52%);
 }
 
-.cta-editorial__title {
+.cta-porcelain-card__content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.cta-porcelain-card__title {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.1vw, 3.35rem);
-  font-weight: 600;
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: var(--text-heading);
-  margin-bottom: 1rem;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 1.1rem;
 }
 
-.cta-editorial__title em {
-  font-style: italic;
-  font-weight: 500;
+.cta-porcelain-card__subtitle {
+  font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+  color: var(--text-secondary);
+  line-height: 1.68;
+  margin-bottom: 2.2rem;
 }
 
-.cta-editorial__subtitle {
-  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
-  color: var(--text-body);
-  line-height: 1.7;
-  max-width: 52ch;
-}
-
-.cta-editorial__actions {
+.cta-porcelain-card__actions {
   display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  flex-shrink: 0;
-}
-
-@media (max-width: 900px) {
-  .cta-editorial-frame {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-  }
-
-  .cta-editorial__actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
 }
 
 @media (max-width: 540px) {
-  .cta-editorial__actions .btn {
+  .cta-porcelain-card__actions .btn {
     width: 100%;
   }
 }

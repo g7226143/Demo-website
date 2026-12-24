@@ -1,14 +1,12 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
 import { siteData } from '../data/siteData';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import MagneticButton from '../components/MagneticButton';
-import InkRevealText from '../components/InkRevealText';
-import TrophyFallback from '../components/TrophyFallback';
+import SculptureFallback from '../components/SculptureFallback';
 import './Hero.css';
 
-const TrophyScene = lazy(() => import('../three/TrophyScene'));
+const SculptureScene = lazy(() => import('../three/SculptureScene'));
 
 export function Hero({ onExploreClick, onEnquireClick }) {
   const heroRef = useRef(null);
@@ -54,92 +52,53 @@ export function Hero({ onExploreClick, onEnquireClick }) {
       onPointerMove={handleHeroPointerMove}
       onPointerLeave={handleHeroPointerLeave}
     >
-      {/* Subtle Studio Architectural Grounding (no grid lines, no glowing orbs, no rings) */}
-      <div className="hero__studio-backdrop" aria-hidden="true">
-        <div className="hero__horizon-line" />
-      </div>
-
-      {/* Integrated 3D Trophy & Medals Installation */}
-      <div className="hero__stage-layer js-hero-visual">
-        <Suspense fallback={<TrophyFallback compact={isMobile} />}>
-          <TrophyScene
-            pointerRef={pointerRef}
-            isMobile={isMobile}
-            isTablet={isTablet}
-            reducedMotion={reducedMotion}
-            isInView={isInView}
-          />
-        </Suspense>
-      </div>
+      <div className="hero__ambient-wash" aria-hidden="true" />
 
       <div className="container hero__container">
-        <div className="hero__editorial">
-          <div className="hero__admissions-wrap js-hero-eyebrow">
-            <span className="hero__admissions-rule" aria-hidden="true" />
-            <span className="hero__admissions-label">{siteData.hero.admissionsLabel}</span>
-          </div>
+        <div className="hero__content">
+          <p className="hero__brand-label js-hero-eyebrow">{siteData.hero.brandLabel}</p>
 
           <h1 className="hero__title" aria-label={siteData.hero.headline}>
-            <span className="mask-line-wrap">
-              <span className="mask-line-inner js-hero-line">
-                <span className="hero__weight-strong">Excellence</span>{' '}
-                <span className="hero__weight-light">Is</span>
+            {siteData.hero.headlineLines.map((line, index) => (
+              <span key={index} className="mask-line-wrap">
+                <span className="mask-line-inner js-hero-line">{line}</span>
               </span>
-            </span>
-            <span className="mask-line-wrap">
-              <span className="mask-line-inner js-hero-line">
-                <span className="hero__weight-light">Not An</span>{' '}
-                <InkRevealText variant="curve" className="hero__accent-word">
-                  Accident.
-                </InkRevealText>
-              </span>
-            </span>
+            ))}
           </h1>
 
           <p className="hero__subtitle js-hero-subtitle">
             {siteData.hero.supportingText}
           </p>
 
-          <div className="hero__actions js-hero-actions">
-            <MagneticButton className="btn--primary" onClick={onExploreClick}>
+          <div className="hero__actions">
+            <MagneticButton className="btn--primary js-hero-btn" onClick={onEnquireClick}>
               <span>{siteData.hero.primaryCta}</span>
-              <ArrowRight size={16} aria-hidden="true" />
             </MagneticButton>
-            <MagneticButton className="btn--secondary" onClick={onEnquireClick}>
+            <MagneticButton className="btn--secondary js-hero-btn" onClick={onExploreClick}>
               <span>{siteData.hero.secondaryCta}</span>
             </MagneticButton>
           </div>
 
-          <div className="hero__folio-meta js-hero-meta">
-            <div className="hero__folio-col">
-              <span className="hero__folio-kicker">01 · Tracks</span>
-              <span className="hero__folio-val">Foundation, JEE & NEET</span>
-            </div>
-            <div className="hero__folio-rule" aria-hidden="true" />
-            <div className="hero__folio-col">
-              <span className="hero__folio-kicker">02 · Mentorship</span>
-              <span className="hero__folio-val">Concept-First Pedagogy</span>
-            </div>
+          <div className="hero__highlights" aria-label="Institute Highlights">
+            {siteData.hero.highlights.map((item) => (
+              <div key={item.id} className="hero__highlight-item js-hero-highlight">
+                <div className="hero__highlight-title">{item.title}</div>
+                <div className="hero__highlight-sub">{item.subtitle}</div>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* Editorial Plate Caption & Scroll Cue */}
-      <div className="hero__bottom-bar">
-        <div className="container hero__bottom-inner">
-          <span className="hero__plate-note">{siteData.hero.plateCaption}</span>
-
-          <a
-            href="#highlights"
-            className="hero__scroll-cue"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById('highlights')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-          >
-            <span>Explore Charter</span>
-            <ChevronDown size={14} aria-hidden="true" />
-          </a>
+        <div className="hero__visual js-hero-visual">
+          <Suspense fallback={<SculptureFallback compact={isMobile} />}>
+            <SculptureScene
+              pointerRef={pointerRef}
+              isMobile={isMobile}
+              isTablet={isTablet}
+              reducedMotion={reducedMotion}
+              isInView={isInView}
+            />
+          </Suspense>
         </div>
       </div>
     </section>

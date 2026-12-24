@@ -1,64 +1,39 @@
 .faculty-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.75rem, 3vw, 2.75rem);
+  gap: clamp(1.75rem, 3vw, 2.5rem);
   align-items: start;
 }
 
 .faculty-portrait {
   display: flex;
   flex-direction: column;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-ink-medium);
-  transition: border-color 0.35s ease;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.34s var(--ease-editorial),
+    border-color 0.28s ease,
+    box-shadow 0.34s ease;
 }
 
-/* Staggered gallery cadence */
 .faculty-portrait--1 {
-  margin-top: 2.5rem;
+  margin-top: 2.25rem;
 }
 
 .faculty-portrait:hover {
-  border-top-color: var(--ink-gold);
-}
-
-.faculty-portrait__header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.9rem;
-}
-
-.faculty-portrait__plate {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-gold);
-  flex-shrink: 0;
-}
-
-.faculty-portrait__discipline {
-  font-size: 0.76rem;
-  font-style: italic;
-  font-family: var(--font-display);
-  color: var(--ink-muted);
-  text-align: right;
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lift);
 }
 
 .faculty-portrait__frame {
   position: relative;
-  aspect-ratio: 4 / 4.8;
+  aspect-ratio: 4 / 4.7;
   overflow: hidden;
-  border-radius: 2px;
-  border: 1px solid var(--border-ink-subtle);
-  background-color: var(--bg-cream-alt);
-  margin-bottom: 1.25rem;
-}
-
-.faculty-portrait--1 .faculty-portrait__frame {
-  aspect-ratio: 4 / 5.1;
+  background-color: var(--bg-secondary);
 }
 
 .faculty-portrait__img {
@@ -66,64 +41,51 @@
   height: 100%;
   object-fit: cover;
   object-position: center 18%;
-  filter: saturate(0.88) contrast(1.02);
-  transition: transform 0.7s var(--ease-editorial), filter 0.55s ease;
+  transition: transform 0.72s var(--ease-editorial);
 }
 
 .faculty-portrait:hover .faculty-portrait__img {
   transform: scale(1.045);
-  filter: saturate(1.04) contrast(1.05);
-}
-
-.faculty-portrait__caption-overlay {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 0.65rem 0.9rem;
-  background: linear-gradient(180deg, transparent 0%, rgba(16, 27, 53, 0.78) 100%);
-  color: var(--text-heading);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.35s ease, transform 0.35s var(--ease-editorial);
-}
-
-.faculty-portrait:hover .faculty-portrait__caption-overlay {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 .faculty-portrait__body {
+  padding: 1.45rem 1.55rem 1.65rem;
   display: flex;
   flex-direction: column;
 }
 
+.faculty-portrait__subject {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 0.4rem;
+}
+
 .faculty-portrait__name {
   font-family: var(--font-display);
-  font-size: 1.48rem;
-  font-weight: 600;
-  color: var(--ink-heading);
-  margin-bottom: 0.3rem;
-  line-height: 1.2;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+  line-height: 1.22;
 }
 
 .faculty-portrait__qual {
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--ink-teal);
-  margin-bottom: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
 }
 
 .faculty-portrait__bio {
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--border-ink-subtle);
-  font-size: 0.92rem;
-  color: var(--ink-body);
-  line-height: 1.66;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.64;
 }
 
 @media (max-width: 1024px) {

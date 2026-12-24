@@ -1,76 +1,53 @@
 :root {
-  /* Core Palette — Editorial Academic Prestige */
-  --bg-main: #101B35;
-  --bg-secondary: #172642;
-  --bg-card: #1A2A48;
-  --bg-elevated: #213456;
-  --bg-glass: rgba(16, 27, 53, 0.88);
+  /* Porcelain Minimalist Design System */
+  --bg-main: #F1F3F9;
+  --bg-secondary: #E9EDF7;
+  --bg-card: #FFFFFF;
+  --bg-surface-soft: #F7F8FC;
 
-  /* Editorial Light / Vellum Surfaces */
-  --bg-cream: #F2EFE7;
-  --bg-cream-alt: #EAE4D7;
-  --bg-paper: #FAF8F2;
+  --text-primary: #17181D;
+  --text-secondary: #626775;
+  --text-muted: #89909F;
 
-  /* Text Tokens (Dark Surfaces) */
-  --text-heading: #F2EFE7;
-  --text-body: #C3CBDD;
-  --text-muted: #94A1BC;
+  --accent-primary: #A9B8EC;
+  --accent-secondary: #C7B9F2;
+  --accent-ink: #4A5B99;
 
-  /* Text Tokens (Light Cream Surfaces) */
-  --ink-heading: #101B35;
-  --ink-body: #2E3B56;
-  --ink-muted: #58657F;
-  --ink-gold: #9A6309;
-  --ink-teal: #187584;
+  --border-subtle: #DDE2EC;
+  --border-strong: #C9D0DF;
 
-  /* Accents */
-  --accent-primary: #FFB02E;
-  --accent-primary-hover: #F5A31A;
-  --accent-primary-soft: rgba(255, 176, 46, 0.12);
-  --accent-secondary: #5CC3D1;
-  --accent-secondary-soft: rgba(92, 195, 209, 0.12);
+  --btn-primary-bg: #17181D;
+  --btn-primary-hover: #292B34;
+  --btn-primary-text: #FFFFFF;
 
-  /* Fine Architectural Rules & Borders */
-  --border-subtle: rgba(242, 239, 231, 0.12);
-  --border-medium: rgba(242, 239, 231, 0.22);
-  --border-gold: rgba(255, 176, 46, 0.42);
-  --border-teal: rgba(92, 195, 209, 0.38);
+  --error: #C83E4D;
+  --error-soft: rgba(200, 62, 77, 0.08);
+  --success: #246F5C;
+  --success-soft: rgba(36, 111, 92, 0.09);
 
-  --border-ink-subtle: rgba(16, 27, 53, 0.14);
-  --border-ink-medium: rgba(16, 27, 53, 0.26);
-  --border-ink-gold: rgba(154, 99, 9, 0.38);
-
-  /* Validation States */
-  --error: #E56464;
-  --error-dark: #B53030;
-  --error-soft: rgba(229, 100, 100, 0.1);
-  --success: #5CC3D1;
-
-  /* Typography — Display Serif + Clean Sans */
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  /* Typography — Clean Geometric Display Sans + Inter Body */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Layout & Spacing */
-  --container-max: 1300px;
-  --container-gutter: clamp(1.25rem, 4vw, 3.25rem);
-  --section-py: clamp(4.75rem, 8.5vw, 8rem);
-  --nav-height: 76px;
+  --container-max: 1260px;
+  --container-gutter: clamp(1.25rem, 4.5vw, 3.5rem);
+  --section-py: clamp(4.75rem, 8.5vw, 7.75rem);
+  --nav-height: 78px;
 
-  /* Architectural Radii & Shadows */
-  --radius-xs: 3px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* Radii & Restrained Shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 22px 48px -28px rgba(6, 11, 24, 0.65);
-  --shadow-lift: 0 28px 60px -24px rgba(5, 10, 22, 0.78);
-  --shadow-paper: 0 22px 48px -28px rgba(16, 27, 53, 0.18);
+  --shadow-subtle: 0 10px 30px -18px rgba(23, 24, 29, 0.12);
+  --shadow-card: 0 18px 42px -26px rgba(23, 24, 29, 0.14);
+  --shadow-lift: 0 24px 52px -24px rgba(23, 24, 29, 0.18);
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   --dur-fast: 220ms;
-  --dur-med: 440ms;
-  --dur-slow: 760ms;
+  --dur-med: 420ms;
+  --dur-slow: 720ms;
 }

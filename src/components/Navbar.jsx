@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { siteData } from '../data/siteData';
-import MagneticButton from './MagneticButton';
 import './Navbar.css';
 
 export function Navbar({ onEnquireClick }) {
@@ -11,7 +10,7 @@ export function Navbar({ onEnquireClick }) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 32);
+      setScrolled(window.scrollY > 28);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -19,10 +18,8 @@ export function Navbar({ onEnquireClick }) {
   }, []);
 
   useEffect(() => {
-    const sectionIds = siteData.navLinks.map((item) => item.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+    const sectionIds = ['home', ...siteData.navLinks.map((item) => item.id)];
+    const elements = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
     if (elements.length === 0) return undefined;
 
@@ -35,7 +32,7 @@ export function Navbar({ onEnquireClick }) {
           setActiveId(visible[0].target.id);
         }
       },
-      { rootMargin: '-35% 0px -45% 0px', threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: '-32% 0px -48% 0px', threshold: [0.1, 0.35, 0.6] }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -74,43 +71,8 @@ export function Navbar({ onEnquireClick }) {
           onClick={(e) => handleNavClick(e, '#home', 'home')}
           aria-label={`${siteData.brand.name} — Back to top`}
         >
-          <span className="navbar__crest" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-              <rect
-                x="1"
-                y="1"
-                width="34"
-                height="34"
-                rx="6"
-                stroke="rgba(255,176,46,0.45)"
-                strokeWidth="1.15"
-                fill="rgba(16,27,53,0.9)"
-              />
-              <path
-                d="M12.5 11.5H23.5V16.2C23.5 19.3 21.05 21.8 18 21.8C14.95 21.8 12.5 19.3 12.5 16.2V11.5Z"
-                stroke="#FFB02E"
-                strokeWidth="1.65"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M12.5 13H10C9.45 13 9 13.45 9 14C9 15.8 10.4 17.2 12.5 17.2"
-                stroke="#FFB02E"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-              />
-              <path
-                d="M23.5 13H26C26.55 13 27 13.45 27 14C27 15.8 25.6 17.2 23.5 17.2"
-                stroke="#FFB02E"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-              />
-              <path d="M18 21.8V25.5M14 25.8H22" stroke="#FFB02E" strokeWidth="1.6" strokeLinecap="round" />
-            </svg>
-          </span>
-          <span className="navbar__brand-text">
-            <span className="navbar__brand-name">{siteData.brand.name}</span>
-            <span className="navbar__brand-sub">{siteData.brand.logoSubtext}</span>
-          </span>
+          <span className="navbar__dot" aria-hidden="true" />
+          <span className="navbar__brand-name">{siteData.brand.name}</span>
         </a>
 
         <nav className="navbar__links" aria-label="Primary Navigation">
@@ -124,31 +86,26 @@ export function Navbar({ onEnquireClick }) {
               <span>{link.label}</span>
             </a>
           ))}
-        </nav>
-
-        <div className="navbar__actions">
-          <MagneticButton
-            className="btn--primary navbar__cta"
-            onClick={() => {
-              setMenuOpen(false);
-              onEnquireClick?.();
-            }}
-          >
-            <span>Enquire Now</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </MagneticButton>
 
           <button
             type="button"
-            className="navbar__hamburger"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            onClick={() => setMenuOpen((prev) => !prev)}
+            className="navbar__enquire-link"
+            onClick={() => onEnquireClick?.()}
           >
-            {menuOpen ? <X size={21} /> : <Menu size={21} />}
+            Enquire
           </button>
-        </div>
+        </nav>
+
+        <button
+          type="button"
+          className="navbar__hamburger"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav-drawer"
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
 
       <div
@@ -163,14 +120,17 @@ export function Navbar({ onEnquireClick }) {
         aria-hidden={!menuOpen}
       >
         <div className="mobile-drawer__header">
-          <span className="mobile-drawer__title">{siteData.brand.name}</span>
+          <span className="mobile-drawer__brand">
+            <span className="navbar__dot" aria-hidden="true" />
+            <span>{siteData.brand.name}</span>
+          </span>
           <button
             type="button"
             className="mobile-drawer__close"
             onClick={() => setMenuOpen(false)}
             aria-label="Close navigation menu"
           >
-            <X size={21} />
+            <X size={20} />
           </button>
         </div>
 
@@ -199,8 +159,7 @@ export function Navbar({ onEnquireClick }) {
               onEnquireClick?.();
             }}
           >
-            <span>Enquire Now</span>
-            <ArrowRight size={15} aria-hidden="true" />
+            <span>Book a Diagnostic Session</span>
           </button>
           <p className="mobile-drawer__note">{siteData.brand.demoNotice}</p>
         </div>

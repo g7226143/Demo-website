@@ -4,8 +4,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const CLICKABLE_SELECTOR =
   'a, button, input, select, textarea, [role="button"], [role="tab"], [data-cursor-interactive="true"]';
-const WRITING_SELECTOR =
-  'h1, h2, h3, h4, p, blockquote, [data-cursor="write"], .ink-reveal-target';
+const WRITING_SELECTOR = 'h1, h2, h3, h4, p, blockquote';
 const CARD_SELECTOR = '.course-card';
 
 export function CustomPencilCursor() {
@@ -53,18 +52,14 @@ export function CustomPencilCursor() {
     let currentY = -100;
     let visible = false;
     let rafId = null;
-    let isLightSurface = false;
     const trailPoints = [];
-    const TRAIL_MAX_AGE = 210; // ms — subtle, crisp drafting trail
+    const TRAIL_MAX_AGE = 200; // subtle ephemeral drafting trail
 
     const syncCursorClasses = (target) => {
       if (!target || typeof target.closest !== 'function') {
         cursorEl.classList.remove('is-clickable', 'is-writing', 'is-card');
-        isLightSurface = false;
         return;
       }
-
-      isLightSurface = Boolean(target.closest('.section--cream, .section--vellum'));
 
       const onCard = Boolean(target.closest(CARD_SELECTOR));
       const onClickable = Boolean(target.closest(CLICKABLE_SELECTOR));
@@ -91,7 +86,6 @@ export function CustomPencilCursor() {
       if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
 
       document.documentElement.classList.add('has-pencil-cursor');
-
       targetX = e.clientX;
       targetY = e.clientY;
 
@@ -106,13 +100,8 @@ export function CustomPencilCursor() {
       const last = trailPoints[trailPoints.length - 1];
       const dist = last ? Math.hypot(targetX - last.x, targetY - last.y) : 99;
       if (dist > 2.5) {
-        trailPoints.push({
-          x: targetX,
-          y: targetY,
-          time: now,
-          light: isLightSurface
-        });
-        if (trailPoints.length > 26) trailPoints.shift();
+        trailPoints.push({ x: targetX, y: targetY, time: now });
+        if (trailPoints.length > 24) trailPoints.shift();
       }
 
       syncCursorClasses(e.target);
@@ -137,15 +126,13 @@ export function CustomPencilCursor() {
       rafId = null;
       const now = performance.now();
 
-      // Tight, responsive lerp so pencil tip stays accurately aligned for clicking
-      currentX += (targetX - currentX) * 0.62;
-      currentY += (targetY - currentY) * 0.62;
+      currentX += (targetX - currentX) * 0.65;
+      currentY += (targetY - currentY) * 0.65;
 
       if (visible) {
         cursorEl.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
       }
 
-      // Prune old trail points and draw subtle hairline stroke
       while (trailPoints.length > 0 && now - trailPoints[0].time > TRAIL_MAX_AGE) {
         trailPoints.shift();
       }
@@ -164,10 +151,8 @@ export function CustomPencilCursor() {
             ctx.moveTo(p0.x, p0.y);
             ctx.lineTo(p1.x, p1.y);
             ctx.lineCap = 'round';
-            ctx.lineWidth = Math.max(0.5, ageRatio * 1.45);
-            ctx.strokeStyle = p1.light
-              ? `rgba(16, 27, 53, ${(ageRatio * 0.24).toFixed(3)})`
-              : `rgba(255, 176, 46, ${(ageRatio * 0.34).toFixed(3)})`;
+            ctx.lineWidth = Math.max(0.45, ageRatio * 1.35);
+            ctx.strokeStyle = `rgba(98, 103, 117, ${(ageRatio * 0.24).toFixed(3)})`;
             ctx.stroke();
           }
         }
@@ -206,23 +191,23 @@ export function CustomPencilCursor() {
         <span className="pencil-cursor__reticle" />
         <svg
           className="pencil-cursor__graphic"
-          width="28"
-          height="28"
-          viewBox="0 0 28 28"
+          width="26"
+          height="26"
+          viewBox="0 0 26 26"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Graphite tip precisely anchored at (0.5, 0.5) */}
-          <path d="M0.5 0.5 L5.4 2.4 L2.4 5.4 Z" fill="#101B35" stroke="#F2EFE7" strokeWidth="0.6" strokeLinejoin="round" />
-          {/* Warm Cedar Wood Cone */}
-          <path d="M2.4 5.4 L5.4 2.4 L8.6 5.6 L5.6 8.6 Z" fill="#E6C38E" stroke="#101B35" strokeWidth="0.65" strokeLinejoin="round" />
-          {/* Hexagonal Oxford Navy Barrel (2 facets for crisp visibility on dark & cream) */}
-          <path d="M5.6 8.6 L7.1 7.1 L20.4 20.4 L18.9 21.9 Z" fill="#253F70" stroke="#F2EFE7" strokeWidth="0.5" strokeLinejoin="round" />
-          <path d="M7.1 7.1 L8.6 5.6 L21.9 18.9 L20.4 20.4 Z" fill="#132245" stroke="#F2EFE7" strokeWidth="0.5" strokeLinejoin="round" />
-          {/* Brushed Gold Ferrule Band */}
-          <path d="M18.9 21.9 L21.9 18.9 L23.8 20.8 L20.8 23.8 Z" fill="#FFB02E" stroke="#101B35" strokeWidth="0.6" strokeLinejoin="round" />
-          {/* Warm Cream / Terracotta Eraser Cap */}
-          <path d="M20.8 23.8 L23.8 20.8 L25.7 22.7 C26.4 23.4 26.4 24.5 25.7 25.2 L25.2 25.7 C24.5 26.4 23.4 26.4 22.7 25.7 Z" fill="#E8D8C3" stroke="#101B35" strokeWidth="0.65" strokeLinejoin="round" />
+          {/* Graphite point anchored at (0.5, 0.5) */}
+          <path d="M0.5 0.5 L5.0 2.2 L2.2 5.0 Z" fill="#17181D" stroke="#FFFFFF" strokeWidth="0.6" strokeLinejoin="round" />
+          {/* Natural pale wood cone */}
+          <path d="M2.2 5.0 L5.0 2.2 L7.8 5.0 L5.0 7.8 Z" fill="#EADAC8" stroke="#17181D" strokeWidth="0.65" strokeLinejoin="round" />
+          {/* Porcelain & charcoal split hexagonal barrel */}
+          <path d="M5.0 7.8 L6.4 6.4 L18.9 18.9 L17.5 20.3 Z" fill="#FFFFFF" stroke="#17181D" strokeWidth="0.65" strokeLinejoin="round" />
+          <path d="M6.4 6.4 L7.8 5.0 L20.3 17.5 L18.9 18.9 Z" fill="#2A2D38" stroke="#17181D" strokeWidth="0.65" strokeLinejoin="round" />
+          {/* Soft periwinkle-lavender collar ferrule */}
+          <path d="M17.5 20.3 L20.3 17.5 L22.1 19.3 L19.3 22.1 Z" fill="#A9B8EC" stroke="#17181D" strokeWidth="0.65" strokeLinejoin="round" />
+          {/* Soft lavender eraser cap */}
+          <path d="M19.3 22.1 L22.1 19.3 L23.9 21.1 C24.6 21.8 24.6 22.9 23.9 23.6 L23.6 23.9 C22.9 24.6 21.8 24.6 21.1 23.9 Z" fill="#C7B9F2" stroke="#17181D" strokeWidth="0.65" strokeLinejoin="round" />
         </svg>
       </div>
     </>

@@ -9,7 +9,7 @@
   margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
 }
 
-.courses-header-note {
+.courses-header-meta {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -17,29 +17,29 @@
   flex-shrink: 0;
 }
 
-.courses-header-note__num {
+.courses-header-meta__num {
   font-family: var(--font-display);
-  font-size: 3rem;
-  font-weight: 400;
-  font-style: italic;
+  font-size: 2.85rem;
+  font-weight: 700;
   line-height: 0.95;
-  color: var(--accent-primary);
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
 }
 
-.courses-header-note__label {
-  font-size: 0.7rem;
+.courses-header-meta__label {
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-muted);
   margin-top: 0.35rem;
 }
 
-/* Asymmetrical 12-Column Editorial Course Grid */
+/* Asymmetrical 12-Column Grid */
 .courses-editorial-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(1.5rem, 2.5vw, 2.25rem);
+  gap: clamp(1.5rem, 2.5vw, 2.1rem);
   align-items: start;
 }
 
@@ -49,7 +49,7 @@
 
 .courses-slot--tall {
   grid-column: span 5;
-  margin-top: 2.75rem;
+  margin-top: 2.5rem;
 }
 
 .courses-slot--spread {
@@ -61,45 +61,46 @@
   align-self: stretch;
 }
 
-.courses-folio-card {
+.courses-guidance-card {
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(1.5rem, 2.8vw, 2.15rem);
-  background-color: rgba(16, 27, 53, 0.55);
+  padding: clamp(1.6rem, 2.8vw, 2.15rem);
+  background: linear-gradient(160deg, #FFFFFF 0%, #F4F6FC 100%);
   border: 1px solid var(--border-subtle);
-  border-top: 2px solid var(--accent-primary);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
 }
 
-.courses-folio-card__kicker {
+.courses-guidance-card__kicker {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-primary);
+  color: var(--accent-ink);
+  margin-bottom: 0.85rem;
+}
+
+.courses-guidance-card__title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
   margin-bottom: 0.9rem;
 }
 
-.courses-folio-card__title {
-  font-family: var(--font-display);
-  font-size: 1.48rem;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--text-heading);
-  margin-bottom: 0.95rem;
-}
-
-.courses-folio-card__copy {
+.courses-guidance-card__copy {
   font-size: 0.9rem;
-  color: var(--text-body);
+  color: var(--text-secondary);
   line-height: 1.65;
   margin-bottom: 1.75rem;
 }
 
-.courses-folio-card__btn {
+.courses-guidance-card__btn {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -108,16 +109,16 @@
   border-top: 1px solid var(--border-subtle);
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--text-heading);
+  color: var(--text-primary);
   transition: color var(--dur-fast) ease;
 }
 
-.courses-folio-card__btn:hover {
-  color: var(--accent-primary);
+.courses-guidance-card__btn:hover {
+  color: var(--accent-ink);
 }
 
 @media (max-width: 1024px) {
-  .courses-header-note {
+  .courses-header-meta {
     display: none;
   }
 
@@ -127,10 +128,7 @@
     margin-top: 0;
   }
 
-  .courses-slot--spread {
-    grid-column: span 12;
-  }
-
+  .courses-slot--spread,
   .courses-slot--note {
     grid-column: span 12;
   }

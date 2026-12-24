@@ -2,7 +2,7 @@
 
 @media (max-width: 1200px) {
   :root {
-    --container-gutter: clamp(1.25rem, 3.5vw, 2.25rem);
+    --container-gutter: clamp(1.25rem, 3.5vw, 2.5rem);
   }
 }
 
@@ -13,11 +13,11 @@
   }
 
   .section-title {
-    font-size: clamp(1.85rem, 6.8vw, 2.45rem);
+    font-size: clamp(1.85rem, 7vw, 2.45rem);
   }
 
   .btn {
-    padding: 0.85rem 1.4rem;
+    padding: 0.85rem 1.45rem;
     font-size: 0.88rem;
   }
 }

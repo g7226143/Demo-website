@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Quote } from 'lucide-react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export function TestimonialCarousel({ items }) {
@@ -21,7 +21,7 @@ export function TestimonialCarousel({ items }) {
       onKeyDown={handleKeyDown}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Sample student testimonials"
+      aria-label="Sample student stories"
     >
       <div className="testimonial-viewport">
         <div
@@ -34,29 +34,29 @@ export function TestimonialCarousel({ items }) {
               className="testimonial-slide"
               aria-hidden={idx !== activeIndex}
             >
-              <div className="testimonial-slide__portrait-wrap">
-                <div className="testimonial-slide__portrait">
-                  <img
-                    src={item.image}
-                    alt={item.imageAlt}
-                    loading="eager"
-                    decoding="async"
-                  />
-                </div>
-                <span className="testimonial-slide__folio" aria-hidden="true">
-                  0{idx + 1} / 0{total}
-                </span>
+              <div className="testimonial-slide__portrait">
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  loading="eager"
+                  decoding="async"
+                />
               </div>
 
               <div className="testimonial-slide__content">
-                <span className="testimonial-slide__mark" aria-hidden="true">
-                  “
-                </span>
+                <div className="testimonial-slide__top-row">
+                  <span className="testimonial-slide__quote-icon" aria-hidden="true">
+                    <Quote size={22} strokeWidth={1.6} />
+                  </span>
+                  <span className="testimonial-slide__counter" aria-hidden="true">
+                    0{idx + 1} / 0{total}
+                  </span>
+                </div>
 
                 <span className="testimonial-slide__demo-tag">{item.tag}</span>
 
                 <blockquote className="testimonial-slide__quote">
-                  {item.quote}
+                  “{item.quote}”
                 </blockquote>
 
                 <footer className="testimonial-slide__author">
@@ -70,14 +70,14 @@ export function TestimonialCarousel({ items }) {
       </div>
 
       <div className="testimonial-controls">
-        <div className="testimonial-dots" role="tablist" aria-label="Choose testimonial slide">
+        <div className="testimonial-dots" role="tablist" aria-label="Choose story slide">
           {items.map((item, idx) => (
             <button
               key={item.id}
               type="button"
               role="tab"
               aria-selected={idx === activeIndex}
-              aria-label={`View testimonial ${idx + 1} of ${total}`}
+              aria-label={`View story ${idx + 1} of ${total}`}
               className={`testimonial-dot ${idx === activeIndex ? 'is-active' : ''}`}
               onClick={() => setActiveIndex(idx)}
             />
@@ -89,7 +89,7 @@ export function TestimonialCarousel({ items }) {
             type="button"
             className="carousel-icon-btn"
             onClick={goPrev}
-            aria-label="Previous testimonial"
+            aria-label="Previous story"
           >
             <ArrowLeft size={17} />
           </button>
@@ -97,7 +97,7 @@ export function TestimonialCarousel({ items }) {
             type="button"
             className="carousel-icon-btn"
             onClick={goNext}
-            aria-label="Next testimonial"
+            aria-label="Next story"
           >
             <ArrowRight size={17} />
           </button>

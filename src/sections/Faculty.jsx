@@ -7,14 +7,13 @@ export function Faculty() {
   const { eyebrow, heading, subtitle, members } = siteData.faculty;
 
   return (
-    <section id="faculty" className="section section--cream faculty-section">
+    <section id="faculty" className="section section--porcelain faculty-section">
       <div className="container">
         <SectionHeading
           eyebrow={eyebrow}
           title={heading}
-          italicWord="Guide You."
           subtitle={subtitle}
-          badge="Sample Faculty Profiles — Replace with Verified Educators"
+          badge="Editable Educator Placeholders — Customize with Verified Faculty Profiles"
         />
 
         <div className="faculty-gallery js-stagger-group">

@@ -9,30 +9,18 @@ export function CourseCard({ course, variant = 'standard', onSelectCourse }) {
   const [expanded, setExpanded] = useState(false);
   const { isMobile, isTouch } = useIsMobile();
   const reducedMotion = useReducedMotion();
-  const disableTilt = isMobile || isTouch || reducedMotion;
+  const disableMotion = isMobile || isTouch || reducedMotion;
 
   const handleMouseMove = (e) => {
     const el = cardRef.current;
-    if (!el || disableTilt) return;
+    if (!el || disableMotion) return;
 
     const rect = el.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const px = x / rect.width;
-    const py = y / rect.height;
-
-    const rotateY = (px - 0.5) * 6.5;
-    const rotateX = (0.5 - py) * 6.5;
 
     el.style.setProperty('--spot-x', `${x.toFixed(1)}px`);
     el.style.setProperty('--spot-y', `${y.toFixed(1)}px`);
-    el.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
-  };
-
-  const handleMouseLeave = () => {
-    const el = cardRef.current;
-    if (!el) return;
-    el.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px)';
   };
 
   return (
@@ -40,7 +28,6 @@ export function CourseCard({ course, variant = 'standard', onSelectCourse }) {
       ref={cardRef}
       className={`course-card course-card--${variant} js-stagger-item ${expanded ? 'is-expanded' : ''}`}
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
       data-cursor-interactive="true"
     >
       <div className="course-card__spotlight" aria-hidden="true" />
@@ -53,9 +40,8 @@ export function CourseCard({ course, variant = 'standard', onSelectCourse }) {
           decoding="async"
           className="course-card__image"
         />
-        <div className="course-card__media-overlay" aria-hidden="true" />
         <span className="course-card__index" aria-hidden="true">
-          TRACK {course.trackNumber}
+          {course.trackNumber}
         </span>
       </div>
 
@@ -78,7 +64,7 @@ export function CourseCard({ course, variant = 'standard', onSelectCourse }) {
             <ul className="course-card__highlights">
               {course.highlights.map((item) => (
                 <li key={item}>
-                  <Check size={14} className="text-gold" aria-hidden="true" />
+                  <Check size={14} className="course-card__check" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -101,7 +87,7 @@ export function CourseCard({ course, variant = 'standard', onSelectCourse }) {
             aria-expanded={expanded}
             onClick={() => setExpanded((prev) => !prev)}
           >
-            <span>{expanded ? 'Collapse Syllabus' : 'View Curriculum Details'}</span>
+            <span>{expanded ? 'Hide Program Details' : 'Explore Program'}</span>
             {expanded ? (
               <ChevronDown size={15} className="course-card__cta-chevron is-rotated" aria-hidden="true" />
             ) : (

@@ -6,11 +6,9 @@ import { useReducedMotion } from './hooks/useReducedMotion';
 import CustomPencilCursor from './components/CustomPencilCursor';
 import Navbar from './components/Navbar';
 import Hero from './sections/Hero';
-import TrustStrip from './sections/TrustStrip';
 import Courses from './sections/Courses';
 import WhyChooseUs from './sections/WhyChooseUs';
 import Results from './sections/Results';
-import Methodology from './sections/Methodology';
 import Faculty from './sections/Faculty';
 import Testimonials from './sections/Testimonials';
 import CallToAction from './sections/CallToAction';
@@ -62,11 +60,9 @@ export function App() {
           onExploreClick={scrollToCourses}
           onEnquireClick={() => scrollToEnquiry()}
         />
-        <TrustStrip />
         <Courses onSelectCourse={(title) => scrollToEnquiry(title)} />
         <WhyChooseUs />
         <Results />
-        <Methodology />
         <Faculty />
         <Testimonials />
         <CallToAction onEnquireClick={() => scrollToEnquiry()} />

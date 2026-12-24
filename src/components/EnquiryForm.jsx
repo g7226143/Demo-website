@@ -38,7 +38,7 @@ function validateForm(values) {
   return errors;
 }
 
-// Configurable integration hook: connect a Formspree URL, EmailJS handler, or REST endpoint via siteData.contact.formEndpoint.
+// Configurable backend hook: set siteData.contact.formEndpoint when connecting Formspree or a custom API.
 async function submitEnquiry(payload) {
   const endpoint = siteData.contact.formEndpoint;
   if (!endpoint) {
@@ -148,7 +148,7 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
       `Student Name: ${snap.studentName || '(Not entered)'}`,
       `Parent/Guardian: ${snap.guardianName || '(Not entered)'}`,
       `Mobile: ${snap.mobile || '(Not entered)'}`,
-      `Interested Course: ${snap.course}`,
+      `Interested Program: ${snap.course}`,
       snap.message ? `Message: ${snap.message}` : ''
     ]
       .filter(Boolean)
@@ -157,16 +157,15 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
   };
 
   return (
-    <section id="contact" className="section section--vellum enquiry-section">
+    <section id="contact" className="section section--mist enquiry-section">
       <div className="container">
         <div className="enquiry-layout">
-          {/* Left Column: Institute Contact Ledger */}
+          {/* Left Column: Admissions Details */}
           <div className="enquiry-info">
             <SectionHeading
-              eyebrow="Admissions Desk"
-              title="Begin a Conversation With Our Mentors."
-              italicWord="Our Mentors."
-              subtitle="Share your target examination and grade level. Our academic counsellors respond thoughtfully with batch clarity and zero pressure."
+              eyebrow="Admissions Enquiry"
+              title="Book a diagnostic session."
+              subtitle="Share the student’s current grade and target examination. Our faculty advisors respond with clear batch recommendations."
             />
 
             <div className="enquiry-details-ledger">
@@ -199,7 +198,7 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
                   <MapPin size={16} />
                 </span>
                 <div>
-                  <div className="enquiry-detail-label">Campus Location</div>
+                  <div className="enquiry-detail-label">Campus Address</div>
                   <p className="enquiry-detail-value">{siteData.contact.address}</p>
                 </div>
               </div>
@@ -215,27 +214,27 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
               </div>
 
               <div className="enquiry-whatsapp-box">
-                <p>Prefer direct conversation via WhatsApp?</p>
+                <p>Prefer messaging directly on mobile?</p>
                 <a
                   href={buildPrefilledWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn--whatsapp"
+                  className="btn btn--secondary"
                   style={{ width: '100%' }}
                 >
                   <MessageCircle size={16} aria-hidden="true" />
-                  <span>Chat on WhatsApp</span>
+                  <span>Contact on WhatsApp</span>
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Elevated Ivory Paper Enquiry Card */}
+          {/* Right Column: Porcelain Card Form */}
           <div className="enquiry-form-card">
             {submitState ? (
               <div className="enquiry-success" role="status" aria-live="polite">
                 <div className="enquiry-success__badge">
-                  <CheckCircle2 size={34} aria-hidden="true" />
+                  <CheckCircle2 size={32} aria-hidden="true" />
                 </div>
                 <h3 className="enquiry-success__title">
                   {submitState.deliveredLive
@@ -251,14 +250,14 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
                   ) : (
                     <>
                       Thank you, <strong>{submitState.snapshot.studentName}</strong>. Validation succeeded for{' '}
-                      <strong>{submitState.snapshot.course}</strong>. As this is a frontend showcase without a backend configured, no external request was sent.
+                      <strong>{submitState.snapshot.course}</strong>. Because no backend endpoint is configured in this frontend demo, no data was transmitted to a server.
                     </>
                   )}
                 </p>
 
                 {!submitState.deliveredLive && (
                   <p className="enquiry-success__hint">
-                    Integration ready: configure <code>siteData.contact.formEndpoint</code> to connect Formspree, EmailJS, or your API.
+                    Integration ready: configure <code>siteData.contact.formEndpoint</code> to enable live submissions.
                   </p>
                 )}
 
@@ -267,12 +266,12 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
                     href={buildPrefilledWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn--ink"
+                    className="btn btn--primary"
                   >
                     <MessageCircle size={16} aria-hidden="true" />
                     <span>Send via WhatsApp</span>
                   </a>
-                  <button type="button" className="btn enquiry-reset-btn" onClick={handleReset}>
+                  <button type="button" className="btn btn--secondary" onClick={handleReset}>
                     Submit Another Enquiry
                   </button>
                 </div>
@@ -280,8 +279,8 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
             ) : (
               <form onSubmit={handleSubmit} noValidate className="enquiry-form">
                 <div className="enquiry-form__header">
-                  <h3 className="enquiry-form__title">Request Academic Counselling</h3>
-                  <span className="demo-disclaimer-pill">Frontend Demo Form</span>
+                  <h3 className="enquiry-form__title">Admissions Enquiry</h3>
+                  <span className="demo-disclaimer-pill">Frontend Demo Mode</span>
                 </div>
 
                 <div className="enquiry-grid-2">
@@ -289,23 +288,20 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
                     <label htmlFor="studentName" className="form-label">
                       Student Name <span className="form-req">*</span>
                     </label>
-                    <div className="form-input-wrap">
-                      <input
-                        ref={studentInputRef}
-                        id="studentName"
-                        name="studentName"
-                        type="text"
-                        autoComplete="name"
-                        placeholder="e.g. Aarav Kulkarni"
-                        value={values.studentName}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        aria-invalid={Boolean(errors.studentName)}
-                        aria-describedby={errors.studentName ? 'err-studentName' : undefined}
-                        className="form-control"
-                      />
-                      <span className="form-focus-bar" aria-hidden="true" />
-                    </div>
+                    <input
+                      ref={studentInputRef}
+                      id="studentName"
+                      name="studentName"
+                      type="text"
+                      autoComplete="name"
+                      placeholder="e.g. Aarav Kulkarni"
+                      value={values.studentName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={Boolean(errors.studentName)}
+                      aria-describedby={errors.studentName ? 'err-studentName' : undefined}
+                      className="form-control"
+                    />
                     {errors.studentName && (
                       <p id="err-studentName" className="form-error" role="alert">
                         <AlertCircle size={13} aria-hidden="true" />
@@ -318,21 +314,18 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
                     <label htmlFor="guardianName" className="form-label">
                       Parent / Guardian Name <span className="form-req">*</span>
                     </label>
-                    <div className="form-input-wrap">
-                      <input
-                        id="guardianName"
-                        name="guardianName"
-                        type="text"
-                        placeholder="e.g. Rajesh Kulkarni"
-                        value={values.guardianName}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        aria-invalid={Boolean(errors.guardianName)}
-                        aria-describedby={errors.guardianName ? 'err-guardianName' : undefined}
-                        className="form-control"
-                      />
-                      <span className="form-focus-bar" aria-hidden="true" />
-                    </div>
+                    <input
+                      id="guardianName"
+                      name="guardianName"
+                      type="text"
+                      placeholder="e.g. Rajesh Kulkarni"
+                      value={values.guardianName}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={Boolean(errors.guardianName)}
+                      aria-describedby={errors.guardianName ? 'err-guardianName' : undefined}
+                      className="form-control"
+                    />
                     {errors.guardianName && (
                       <p id="err-guardianName" className="form-error" role="alert">
                         <AlertCircle size={13} aria-hidden="true" />
@@ -347,23 +340,20 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
                     <label htmlFor="mobile" className="form-label">
                       Mobile Number <span className="form-req">*</span>
                     </label>
-                    <div className="form-input-wrap">
-                      <input
-                        id="mobile"
-                        name="mobile"
-                        type="tel"
-                        inputMode="numeric"
-                        autoComplete="tel"
-                        placeholder="10-digit mobile number"
-                        value={values.mobile}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        aria-invalid={Boolean(errors.mobile)}
-                        aria-describedby={errors.mobile ? 'err-mobile' : undefined}
-                        className="form-control"
-                      />
-                      <span className="form-focus-bar" aria-hidden="true" />
-                    </div>
+                    <input
+                      id="mobile"
+                      name="mobile"
+                      type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel"
+                      placeholder="10-digit mobile number"
+                      value={values.mobile}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={Boolean(errors.mobile)}
+                      aria-describedby={errors.mobile ? 'err-mobile' : undefined}
+                      className="form-control"
+                    />
                     {errors.mobile && (
                       <p id="err-mobile" className="form-error" role="alert">
                         <AlertCircle size={13} aria-hidden="true" />
@@ -374,26 +364,23 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
 
                   <div className={`form-field ${errors.course ? 'has-error' : ''}`}>
                     <label htmlFor="course" className="form-label">
-                      Interested Course <span className="form-req">*</span>
+                      Interested Program <span className="form-req">*</span>
                     </label>
-                    <div className="form-input-wrap">
-                      <select
-                        id="course"
-                        name="course"
-                        value={values.course}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        aria-invalid={Boolean(errors.course)}
-                        className="form-control form-select"
-                      >
-                        {siteData.courses.map((c) => (
-                          <option key={c.id} value={c.title}>
-                            {c.title}
-                          </option>
-                        ))}
-                      </select>
-                      <span className="form-focus-bar" aria-hidden="true" />
-                    </div>
+                    <select
+                      id="course"
+                      name="course"
+                      value={values.course}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={Boolean(errors.course)}
+                      className="form-control form-select"
+                    >
+                      {siteData.courses.map((c) => (
+                        <option key={c.id} value={c.title}>
+                          {c.title}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
 
@@ -401,18 +388,15 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
                   <label htmlFor="message" className="form-label">
                     Message <span className="form-optional">(Optional)</span>
                   </label>
-                  <div className="form-input-wrap">
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={4}
-                      placeholder="Current class/grade, target exam year, or preferred batch timing..."
-                      value={values.message}
-                      onChange={handleChange}
-                      className="form-control form-textarea"
-                    />
-                    <span className="form-focus-bar" aria-hidden="true" />
-                  </div>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={4}
+                    placeholder="Current class/grade, target exam year, or preferred batch timing..."
+                    value={values.message}
+                    onChange={handleChange}
+                    className="form-control form-textarea"
+                  />
                 </div>
 
                 {networkError && (
@@ -425,7 +409,7 @@ export function EnquiryForm({ selectedCourse, focusTrigger }) {
                 <div className="enquiry-form__footer">
                   <MagneticButton
                     type="submit"
-                    className="btn--ink"
+                    className="btn--primary"
                     disabled={submitting}
                   >
                     <span>{submitting ? 'Validating...' : 'Submit Enquiry'}</span>

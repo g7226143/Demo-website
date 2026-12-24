@@ -3,7 +3,6 @@ import { Award } from 'lucide-react';
 export function AchievementCard({ student }) {
   return (
     <article className="achievement-card" data-cursor-interactive="true">
-      <div className="achievement-card__gold-rule" aria-hidden="true" />
       <div className="achievement-card__media">
         <img
           src={student.image}
@@ -11,7 +10,6 @@ export function AchievementCard({ student }) {
           loading="lazy"
           decoding="async"
         />
-        <div className="achievement-card__media-fade" aria-hidden="true" />
         <span className="achievement-card__exam">
           <Award size={12} aria-hidden="true" />
           <span>{student.exam}</span>

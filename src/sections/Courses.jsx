@@ -8,19 +8,18 @@ export function Courses({ onSelectCourse }) {
   const [jeeCourse, foundationCourse, neetCourse] = siteData.courses;
 
   return (
-    <section id="courses" className="section section--secondary courses-section">
+    <section id="courses" className="section section--mist courses-section">
       <div className="container">
         <div className="courses-header-row">
           <SectionHeading
-            eyebrow="Academic Tracks"
-            title="Choose Your Path to Excellence."
-            italicWord="Excellence."
-            subtitle="Structured learning architectures built around intellectual depth, speed and diagnostic clarity."
-            badge="Editable Demo Programs — Curriculum & Batch Formats Configurable"
+            eyebrow="Programs"
+            title="Find the right path for your ambition."
+            subtitle="Structured curricula designed for conceptual depth, guided practice, and measured examination confidence."
+            badge="Editable Demo Programs — Curricula & Batch Formats Configurable"
           />
-          <div className="courses-header-note" aria-hidden="true">
-            <span className="courses-header-note__num">03</span>
-            <span className="courses-header-note__label">Core Study Disciplines</span>
+          <div className="courses-header-meta" aria-hidden="true">
+            <span className="courses-header-meta__num">03</span>
+            <span className="courses-header-meta__label">Academic Tracks</span>
           </div>
         </div>
 
@@ -55,22 +54,23 @@ export function Courses({ onSelectCourse }) {
             </div>
           )}
 
-          {/* Editorial Counselling Callout Column */}
           <aside className="courses-slot courses-slot--note js-stagger-item">
-            <div className="courses-folio-card">
-              <span className="courses-folio-card__kicker">Academic Guidance</span>
-              <h3 className="courses-folio-card__title">
-                Not sure which batch aligns with your current grade?
-              </h3>
-              <p className="courses-folio-card__copy">
-                Book a diagnostic counselling session with our faculty advisors to evaluate aptitude, school schedule compatibility and target exam timeline.
-              </p>
+            <div className="courses-guidance-card">
+              <div>
+                <span className="courses-guidance-card__kicker">Academic Guidance</span>
+                <h3 className="courses-guidance-card__title">
+                  Unsure which track matches your current grade?
+                </h3>
+                <p className="courses-guidance-card__copy">
+                  Schedule a diagnostic session with our faculty advisors to align batch pace, school schedule, and exam goals.
+                </p>
+              </div>
               <button
                 type="button"
-                className="courses-folio-card__btn"
+                className="courses-guidance-card__btn"
                 onClick={() => onSelectCourse?.('Foundation Program')}
               >
-                <span>Schedule Diagnostic Call</span>
+                <span>Book a Diagnostic Session</span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </button>
             </div>
